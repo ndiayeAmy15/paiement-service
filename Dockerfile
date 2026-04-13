@@ -5,7 +5,7 @@ VOLUME /tmp
 
 WORKDIR /app
 
-COPY target/paiement-service-0.0.1-SNAPSHOT.jar paiementservice.jar
+COPY paiement-service-0.0.1-SNAPSHOT.jar paiementservice.jar
 
 EXPOSE 8083
 
