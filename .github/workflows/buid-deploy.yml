@@ -44,6 +44,10 @@ jobs:
           name: package-final
       - name: Show downloaded artifacts directory
         run: pwd && ls .
+      - name: Move jar to target folder
+        run: |
+          mkdir -p target
+          mv *.jar target/
       #Build docker image with Dockerfile and push to docker hub hub
       - name: Build docker images
         run: docker build --no-cache -t ${{ secrets.DOCKER_HUB_USER }}/ms-paiement:latest .
