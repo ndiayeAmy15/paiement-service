@@ -1,0 +1,23 @@
+version: '3.8'
+
+services:
+  paiement-service:
+    build: .
+    container_name: payment-service-ms
+    ports:
+      - "8083:8083"
+    environment:
+      - SPRING_DATASOURCE_URL=jdbc:mysql://mysql:3306/ms_payment_db?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true
+      - SPRING_DATASOURCE_USERNAME=root
+      - SPRING_DATASOURCE_PASSWORD=passer123
+      - SPRING_KAFKA_BOOTSTRAP_SERVERS=kafka:9092
+      - SPRING_DATA_REDIS_HOST=redis-local
+      - SPRING_DATA_REDIS_PORT=6379
+      - SPRING_CACHE_TYPE=redis
+    networks:
+      - roomservice_hotel-network
+    restart: on-failure
+
+networks:
+  roomservice_hotel-network:
+    external: true
